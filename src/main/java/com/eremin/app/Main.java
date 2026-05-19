@@ -2,23 +2,27 @@ package com.eremin.app;
 
 import com.eremin.geometry.shapes.Circle;
 import com.eremin.geometry.shapes.Rectangle;
+import com.eremin.geometry.shapes.Shape;
 import com.eremin.geometry.shapes.Triangle;
 
 public class Main {
 
     public static void main(String[] args) {
+        Shape circle = new Circle(5);
+        Shape rectangle = new Rectangle(4, 6);
+        Shape triangle = new Triangle(3, 4, 5);
 
-        Circle circle = new Circle(5);
-        Rectangle rectangle = new Rectangle(4, 6);
-        Triangle triangle = new Triangle(3, 4, 5);
+        Circle circle1 = new Circle(8);
+        System.out.println("Circle_1: diameter = " + circle1.getDiameter());
+        System.out.println("Circle_1: radius = " + circle1.getRadius());
 
-        System.out.println("Circle area: " + circle.getArea());
-        System.out.println("Circle perimeter: " + circle.getPerimeter());
+        printShapeInfo(circle);
+        printShapeInfo(rectangle);
+        printShapeInfo(triangle);
+    }
 
-        System.out.println("Rectangle area: " + rectangle.getArea());
-        System.out.println("Rectangle perimeter: " + rectangle.getPerimeter());
-
-        System.out.println("Triangle area: " + triangle.getArea());
-        System.out.println("Triangle perimeter: " + triangle.getPerimeter());
+    private static void printShapeInfo(Shape shape) {
+        System.out.printf("%s: Area = %.2f, Perimeter = %.2f%n",
+                shape.getType(), shape.getArea(), shape.getPerimeter());
     }
 }
